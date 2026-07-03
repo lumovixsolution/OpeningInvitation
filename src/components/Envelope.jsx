@@ -8,11 +8,13 @@ export default function Envelope({ onOpen }) {
   const handleOpen = () => {
     if (flapOpen) return
     setFlapOpen(true)
-    setTimeout(() => setCardSlide(true), 600)
+    // Card starts sliding up after the flap is open
+    setTimeout(() => setCardSlide(true), 800)
+    // Full container hides and moves to the next stage after card has fully slid up
     setTimeout(() => {
       setOpened(true)
       onOpen()
-    }, 2400)
+    }, 2800)
   }
 
   return (
@@ -24,13 +26,16 @@ export default function Envelope({ onOpen }) {
         tabIndex={0}
         onKeyDown={(e) => e.key === 'Enter' && handleOpen()}
       >
+        {/* Envelope Flap (top folding part) */}
         <div className={`envelope-flap-3d ${flapOpen ? 'open' : ''}`} />
 
+        {/* 3D Wax Seal Monogram */}
         <div className={`wax-seal ${flapOpen ? 'hide' : ''}`}>
           <span className="wax-seal-monogram">LV</span>
           <div className="seal-pulse-ring" />
         </div>
 
+        {/* Invitation Card Inside */}
         <div className={`envelope-card-3d ${cardSlide ? 'slide-up' : ''}`}>
           <div className="envelope-card-border" />
           <div className="envelope-card-inner">
@@ -41,16 +46,17 @@ export default function Envelope({ onOpen }) {
               <p className="envelope-card-event">Grand Opening Ceremony</p>
             </div>
             <div className="envelope-card-footer">
-              <span>Tap to open invitation</span>
+              <span>Tap to slide open</span>
             </div>
           </div>
         </div>
 
+        {/* Envelope Front Layers (creating pockets) */}
         <div className="envelope-front-3d" />
         <div className="envelope-bottom-fold" />
       </div>
 
-      <p className="envelope-hint">Tap the envelope to open</p>
+      <p className="envelope-hint">Tap the wax seal to open</p>
     </div>
   )
 }

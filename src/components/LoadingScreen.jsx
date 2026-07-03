@@ -11,22 +11,28 @@ export default function LoadingScreen({ onComplete }) {
           clearInterval(interval)
           setTimeout(() => {
             setHidden(true)
-            setTimeout(onComplete, 800)
-          }, 300)
+            setTimeout(onComplete, 1000) // Slightly longer cinematic transition
+          }, 400)
           return 100
         }
-        return prev + 2
+        return prev + 2.5 // steady progression
       })
-    }, 30)
+    }, 35)
     return () => clearInterval(interval)
   }, [onComplete])
 
   return (
     <div className={`loading-screen ${hidden ? 'hidden' : ''}`}>
-      <div className="loading-logo">Lumovix</div>
+      <div className="loading-logo-container">
+        <div className="loading-logo-ring" />
+        <div className="loading-logo-ring-inner" />
+        <div className="loading-monogram">LV</div>
+      </div>
+      
       <div className="loading-bar-wrapper">
         <div className="loading-bar-progress" style={{ width: `${progress}%` }} />
       </div>
+      
       <p className="loading-text">Loading Invitation</p>
     </div>
   )
